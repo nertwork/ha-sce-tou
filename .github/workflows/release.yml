@@ -1,0 +1,53 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify manifest version matches tag
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          MANIFEST_VERSION="$(python3 -c "import json; print(json.load(open('custom_components/sce_tou/manifest.json'))['version'])")"
+          echo "Tag version: $TAG_VERSION, Manifest version: $MANIFEST_VERSION"
+          if [ "$TAG_VERSION" != "$MANIFEST_VERSION" ]; then
+            echo "::error::Tag version ($TAG_VERSION) does not match manifest.json version ($MANIFEST_VERSION)"
+            exit 1
+          fi
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest pytest-asyncio ruff aiohttp voluptuous
+
+      - name: Run ruff
+        run: ruff check custom_components tests
+
+      - name: Run pytest
+        run: pytest -v
+
+      - name: Package sce_tou.zip
+        run: |
+          (cd custom_components/sce_tou && zip -r "${GITHUB_WORKSPACE}/sce_tou.zip" . -x "*/__pycache__/*" "*.pyc")
+          unzip -l sce_tou.zip
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: sce_tou.zip

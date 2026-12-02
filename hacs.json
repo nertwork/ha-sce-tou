@@ -1,0 +1,5 @@
+{
+  "name": "SCE Time-of-Use (TOU) Rates & Solar Billing",
+  "render_readme": true,
+  "homeassistant": "2024.12.0"
+}

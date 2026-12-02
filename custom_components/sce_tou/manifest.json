@@ -1,0 +1,12 @@
+{
+  "domain": "sce_tou",
+  "name": "SCE Time-of-Use (TOU) Rates & Solar Billing",
+  "codeowners": ["@nertwork"],
+  "config_flow": true,
+  "documentation": "https://github.com/nertwork/ha-sce-tou",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/nertwork/ha-sce-tou/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

@@ -1,0 +1,90 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configure SCE Time-of-Use Tariff",
+        "description": "Select your Southern California Edison residential TOU rate plan, baseline climate region, NEM billing tier, and optional grid energy sensors.",
+        "data": {
+          "rate_plan": "Rate Plan",
+          "region": "Baseline Climate Region (5-16)",
+          "nem_tier": "Solar / Net Metering Tier",
+          "billing_cycle_day": "Billing Cycle Day (1-28)",
+          "import_sensor": "Grid Import Energy Sensor (kWh, optional)",
+          "export_sensor": "Grid Export Energy Sensor (kWh, optional)"
+        }
+      }
+    },
+    "error": {
+      "invalid_rate_plan": "Selected rate plan is not supported.",
+      "invalid_region": "Baseline region must be between 5 and 16.",
+      "invalid_nem_tier": "Selected NEM tier is not supported.",
+      "invalid_billing_cycle_day": "Billing cycle day must be between 1 and 28.",
+      "invalid_entity_id": "Please enter a valid Home Assistant entity ID (e.g., sensor.grid_import_kwh)."
+    },
+    "abort": {
+      "already_configured": "This SCE TOU plan, region, and NEM tier combination is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Update SCE Time-of-Use Options",
+        "description": "Adjust your SCE rate plan, climate region, NEM tier, billing cycle day, or bound grid energy sensors.",
+        "data": {
+          "rate_plan": "Rate Plan",
+          "region": "Baseline Climate Region (5-16)",
+          "nem_tier": "Solar / Net Metering Tier",
+          "billing_cycle_day": "Billing Cycle Day (1-28)",
+          "import_sensor": "Grid Import Energy Sensor (kWh, optional)",
+          "export_sensor": "Grid Export Energy Sensor (kWh, optional)"
+        }
+      }
+    },
+    "error": {
+      "invalid_rate_plan": "Selected rate plan is not supported.",
+      "invalid_region": "Baseline region must be between 5 and 16.",
+      "invalid_nem_tier": "Selected NEM tier is not supported.",
+      "invalid_billing_cycle_day": "Billing cycle day must be between 1 and 28.",
+      "invalid_entity_id": "Please enter a valid Home Assistant entity ID (e.g., sensor.grid_import_kwh)."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "current_rate": {
+        "name": "Current Rate"
+      },
+      "current_tou_period": {
+        "name": "Current TOU Period"
+      },
+      "export_credit_rate": {
+        "name": "Export Credit Rate"
+      },
+      "baseline_credit_rate": {
+        "name": "Baseline Credit Rate"
+      },
+      "daily_base_charge": {
+        "name": "Daily Base Charge"
+      },
+      "next_rate_change": {
+        "name": "Next Rate Change"
+      },
+      "season": {
+        "name": "Season"
+      },
+      "billing_cycle_net_cost": {
+        "name": "Billing Cycle Net Cost"
+      },
+      "projected_bill": {
+        "name": "Projected Bill"
+      }
+    },
+    "binary_sensor": {
+      "tariff_drift": {
+        "name": "Tariff Drift"
+      },
+      "is_peak": {
+        "name": "Is Peak"
+      }
+    }
+  }
+}
